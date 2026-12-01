@@ -1,0 +1,109 @@
+---
+title: 'Can we split a 3 kW solar across two small roofs?'
+description: 'Yes. Here is how we size, wire and check subsidy and sanctioned load when a 3 kW array must be split across two terraces.'
+published: '2026-12-01'
+category: 'Sizing and systems'
+tags: ['roof space', '3 kW', 'layout']
+imageAlt: 'Illustration of a family on a Punjab rooftop looking at a bill beside solar panels'
+faq:
+  - q: Will splitting the array across two terraces affect the subsidy?
+    a: 'No. Subsidy depends on system type and panels, not on whether panels sit on one slab or two. It applies to on-grid or hybrid systems with DCR, ALMM-listed panels.'
+  - q: Do I need two inverters if the panels are on two roofs?
+    a: 'Not for a 3 kW system in most homes. We usually use one on-grid inverter and run DC cabling from both sections to it, planned as separate strings.'
+  - q: How much roof area does 3 kW need?
+    a: 'Plan about 300 sq ft of shade-free roof. We can split that across two terraces as long as each section is shade free and cable routing to the inverter is practical.'
+related:
+  - href: /blog/when-your-roof-cannot-fit-5-kw-size-from-space-and-shade/
+    label: When your roof cannot fit 5 kW
+  - href: /pm-surya-ghar-subsidy-punjab/
+    label: PM Surya Ghar subsidy in Punjab
+  - href: /blog/sanctioned-load-and-rooftop-solar-size/
+    label: Sanctioned load and solar size
+cta:
+  heading: Got two small terraces? We can plan a split 3 kW
+  label: Ask RSK Solar Energy on WhatsApp
+  message: 'Hi RSK Solar Energy, my roof is split across two terraces. Can you check if a 3 kW on-grid system will fit and how you will wire it?'
+---
+
+import BarChart from '../../components/charts/BarChart.astro';
+import { SOLAR_CONFIG } from '../../config/solar-config';
+import { effectiveYieldPerKw } from '../../lib/calculator/sizing';
+
+export const perKwMonth = effectiveYieldPerKw(SOLAR_CONFIG) / 12;
+export const sizes = [1, 2, 3, 5, 10];
+export const rows = sizes.map((kw) => ({ label: `${kw} kW`, value: kw * perKwMonth, display: `${Math.round(kw * perKwMonth)} units`, emphasis: kw === 3 }));
+export const ticks = [0, 500, 1000, 1500].map((v) => ({ value: v, label: String(v) }));
+
+A split 3 kW on two terraces is possible. We install these in Mohali and across nearby towns when one roof does not have enough clear space.
+
+<Callout kind="problem">
+
+“My house has two small terraces. Each has water tanks and a staircase block. A 3 kW system in one place will not fit. Can you split it across both roofs, and will it work with net metering and the subsidy?”
+
+</Callout>
+
+## What makes a split array work
+
+A 3 kW on-grid system needs about 300 sq ft of shade-free area. You can split that across two terraces if each section is shade free for most of the day and we can run cables to one inverter location. For subsidy, the array can be on more than one slab. What matters is that it is on-grid or hybrid, and the panels are DCR and on the ALMM list.
+
+- Size limit: A rooftop system can be at most 100 percent of the sanctioned load. Check your bill for sanctioned load, or see our note on it in [this guide](/blog/sanctioned-load-and-rooftop-solar-size/).
+- Area: Plan about 100 sq ft per kW. For 3 kW, add up both terraces. If the sum is near 300 sq ft and shade free, a split layout is feasible.
+- Panels and subsidy: On-grid and hybrid qualify. Off-grid does not. Panels must be DCR and on the ALMM list. See the steps in our [PM Surya Ghar guide](/pm-surya-ghar-subsidy-punjab/).
+- Price range: Our installed estimate for 3 kW on-grid is ₹1,78,000 to ₹1,95,800 before subsidy. Every quote is a range until we measure the roof and routes.
+
+<BlogPhoto name="rooftop-solar-mounting-structure-punjab" />
+
+## How we lay it out on two terraces
+
+We keep panels that see the same shade in the same string, and bring two DC runs to one inverter.
+
+<Callout kind="fix">
+
+- Measure usable shade-free areas on each terrace. Count water tanks, dish antennas and walls as shade.
+- Confirm your sanctioned load allows 3 kW. If not, see the options in our [sanctioned load note](/blog/sanctioned-load-and-rooftop-solar-size/).
+- Pick an inverter location that both terraces can reach with safe conduit runs.
+- Use DCR, ALMM-listed panels if you want the subsidy. Read how that is checked in our [DCR explainer](/dcr-vs-non-dcr-solar-panels/).
+- Plan strings so panels with similar shade are together. Avoid mixing a shaded section with a clear one in the same string.
+- Keep the mounting height consistent and leave cleaning access. See our [maintenance guide](/blog/solar-panel-maintenance-punjab/).
+
+</Callout>
+
+This layout keeps daytime use first. The units you use as they are made are the ones worth most, because they replace units that would have been bought. Whatever you export is settled under PSPCL’s rules. Our planning gives export no value, so we do not size bigger just to export. If your goal is to match daytime loads, try our [calculator](/solar-calculator/) to test sizes against typical monthly units.
+
+<div class="not-prose my-8">
+<BarChart title="Units a month by system size" rows={rows} max={1500} ticks={ticks} valueHeading="Units a month" caption="Our planning figure across the year." />
+</div>
+
+We plan generation at about 135 units a month from each kW in Punjab, averaged over the year. With TOPCon panels, output can reach up to about 180 units per kW in the sunniest months. In December and January fog, plan on about 75 percent of the average. All of these are estimates that depend on your roof, shade, dust and weather. If you want to read more on panel types, see our notes on [TOPCon](/topcon-solar-panels/) and [mono PERC](/mono-perc-half-cut-solar-panels/).
+
+## One block or split across two: what changes
+
+| Layout | Wiring and hardware | What we check on site | Notes |
+|---|---|---|---|
+| One block (all panels together) | Shorter DC runs to inverter | One cable route, uniform tilt | Easiest cleaning access if space allows |
+| Split across two terraces | Two DC runs, strings per terrace | Safe conduit paths on both roofs, parapet crossings | Same inverter, same net meter, plan stringing by shade |
+
+If the cable runs are long, we use proper conduit and routing. Longer runs do not change subsidy or net metering. They affect how we route and protect the cables, and where we mount the inverter. We show all routes on your site layout before work starts. You can see examples of our products for this kind of build under [inverters](/products/inverters/), [panels](/products/solar-panels/) and [batteries](/products/batteries/).
+
+## What about bills, winter and cleaning
+
+- Bills after solar: Use [this guide](/read-solar-meter-and-electricity-bill/) to read your import and export. It shows how to separate what the system made and what the house used.
+- Winter fog: Output dips in December and January. That is already in our planning figure. Clean panels help whenever dust builds up. Our [maintenance post](/blog/solar-panel-maintenance-punjab/) covers signs it is time to clean.
+- Free units: Punjab gives homes 300 free units a month. If your use sits at or below that, the bill is already zero, so solar has nothing to save. We still install for customers who want to offset more of their daytime grid use, but we do not promise a bill outcome.
+
+<Callout kind="insight">
+
+The question is less “will it work on two roofs” and more “can each section stay shade free and feed the inverter cleanly.” Once you see it that way, the decision is straightforward: measure clear area, match strings by shade and plan the cable routes. The meter and subsidy do not mind whether panels sit together or apart.
+
+</Callout>
+
+## What we commit to on a split 3 kW
+
+- A roof plan that marks every panel, conduit path and inverter location
+- A generation estimate based on the figures above, noted as an estimate that depends on your roof, shade, dust and weather
+- An installed price range before subsidy, written as an estimate
+- Product warranties as per the manufacturer, on their terms. RSK Solar Energy gives no warranty of its own.
+
+If you are weighing on-grid against hybrid for backup, compare options here: [on-grid vs off-grid vs hybrid](/on-grid-vs-off-grid-vs-hybrid/). If you need a battery for outages, start with our [hybrid systems page](/hybrid-solar-systems/) and the [hybrid calculator](/hybrid-solar-calculator/). To see full system entries, visit [solar systems](/products/solar-systems/). We install with our own team in Mohali, Kharar, Zirakpur, Derabassi, Chandigarh, Panchkula, New Chandigarh and nearby towns.
+
+When you are ready, send us two photos of each terrace, a rough area measurement, and a photo of your main DB and meter. We will mark up a split layout and confirm cable routes before we quote.
