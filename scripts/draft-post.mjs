@@ -218,8 +218,8 @@ description: 'One sentence, 150 characters or fewer, says what the reader gets'
 published: '${TODAY}'
 category: 'one of: ${CATEGORIES.join(' | ')}'
 tags: ['three', 'or', 'four']
-imageAlt: 'Illustration of a family on a Punjab rooftop looking at a bill beside solar panels'
-  (imageAlt describes the picture drawn for the top of the post: one short sentence starting "Illustration of", under 200 characters, showing the situation in the problem, with no words, numbers or brand names in the scene)
+imageAlt: 'Illustration of ...'
+  (imageAlt describes the picture drawn for the top of the post: one short sentence starting "Illustration of", under 200 characters. Picture this post's own subject, the object or moment at the heart of its problem, such as the meter, the inverter, the roof, the quote or the field, so it looks unlike every other post's picture. No words, numbers or brand names in the scene)
 faq:
   - q: A real question someone asks
     a: 'A direct answer, two or three sentences.'
@@ -294,6 +294,14 @@ const prose = (draft) =>
  */
 const usableImageAlt = (alt) => typeof alt === 'string' && /^(an? )?illustration\b/i.test(alt.trim()) && alt.length <= 200;
 
+/** Picture descriptions already used, so each post gets a scene of its own. */
+const usedImageAlts = new Set(
+  readdirSync(BLOG)
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => (readFileSync(`${BLOG}/${f}`, 'utf8').match(/^imageAlt:\s*['"]?(.*?)['"]?\s*$/m) || [])[1]?.toLowerCase())
+    .filter(Boolean),
+);
+
 function problem(draft) {
   if (!draft.startsWith('---')) return 'had no frontmatter';
   const title = field(draft, 'title');
@@ -337,6 +345,7 @@ function problem(draft) {
   if (posts.some((p) => p.slug === slugFor(title))) return `has the same title as an existing post; choose a different title`;
   // Last, so a weak picture description only ever costs the illustration: after the final attempt
   // the post goes out without one and opens on an installation photo instead.
+  if (usableImageAlt(fm?.imageAlt) && usedImageAlts.has(fm.imageAlt.trim().toLowerCase())) return `had imageAlt "${fm.imageAlt}", which an earlier post already uses; describe a scene of this post's own`;
   if (!usableImageAlt(fm?.imageAlt)) return `had imageAlt ${JSON.stringify(fm?.imageAlt ?? null)}; it must be one sentence starting "Illustration of", 200 characters or fewer, in single quotes`;
   return null;
 }

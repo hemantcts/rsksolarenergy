@@ -1,0 +1,59 @@
+name: Redraw blog illustrations
+
+# Draws the picture at the top of the named posts again from each post's imageAlt, with the same
+# script and checks a new post goes through, then deploys. A picture that fails its check keeps the
+# old one. Run it from the Actions tab after changing a post's imageAlt.
+#
+# Secrets used: OPENAI_API_KEY.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: 'Post slugs, separated by spaces'
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Draw them
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          for slug in $SLUGS; do
+            node scripts/make-post-image.mjs "$slug" || echo "::warning::$slug kept its old picture"
+          done
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- src/assets/blog)" ]; then echo 'Nothing redrawn.'; exit 0; fi
+          git config user.name 'rsk-content-bot'
+          git config user.email 'noreply@rsksolarenergy.com'
+          git add src/assets/blog
+          git commit -m 'Redraw blog illustrations'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main -f dry_run=false
