@@ -3,6 +3,7 @@
 //
 // Exits 1 only when neither provider works, because one working key is enough to keep the pipeline
 // running.
+import { openaiModel } from './lib/ai.mjs';
 
 const checks = [
   {
@@ -19,7 +20,8 @@ const checks = [
   {
     name: 'OpenAI',
     secret: 'OPENAI_API_KEY',
-    model: process.env.OPENAI_MODEL || 'gpt-5',
+    // Chosen from the account's own model list, the same way the pipeline chooses it.
+    model: process.env.OPENAI_API_KEY ? await openaiModel(process.env.OPENAI_API_KEY.trim()).catch(() => 'gpt-5') : 'gpt-5',
     call: (key, model) =>
       fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',

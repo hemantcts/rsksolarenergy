@@ -10,11 +10,11 @@
 import { readFileSync, mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { load as parseYaml } from 'js-yaml';
+import { openaiModel } from './lib/ai.mjs';
 
 const slug = process.argv[2];
 const key = process.env.OPENAI_API_KEY;
 const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL;
-const CHECK_MODEL = process.env.OPENAI_MODEL || 'gpt-5';
 if (!slug || !key) {
   console.error('Usage: OPENAI_API_KEY=... node scripts/make-post-image.mjs <slug>');
   process.exit(1);
@@ -46,7 +46,7 @@ async function openai(path, body) {
 /** A reason to reject the picture, or null. */
 async function objection(png) {
   const json = await openai('chat/completions', {
-    model: CHECK_MODEL,
+    model: await openaiModel(key),
     messages: [
       {
         role: 'user',

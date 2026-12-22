@@ -4,7 +4,24 @@
 // Env: ANTHROPIC_API_KEY, OPENAI_API_KEY (either or both), ANTHROPIC_MODEL, OPENAI_MODEL.
 
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5';
-const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-5';
+let openaiModelName = process.env.OPENAI_MODEL;
+/**
+ * The OpenAI model to use. OpenAI retires model names (gpt-5 was refused from December 2026, which
+ * stopped every post), so unless OPENAI_MODEL names one, this asks the account for its models and
+ * takes the newest plain gpt-N or gpt-N.N, never a mini, nano or dated variant.
+ */
+export async function openaiModel(key = process.env.OPENAI_API_KEY) {
+  if (openaiModelName) return openaiModelName;
+  const res = await fetch('https://api.openai.com/v1/models', { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) throw new Error(`OpenAI models ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const version = (id) => Number(id.match(/^gpt-(\d+(?:\.\d+)?)$/)?.[1] ?? 0);
+  openaiModelName = (await res.json()).data
+    .map((m) => m.id)
+    .filter((id) => version(id) >= 5)
+    .sort((a, b) => version(b) - version(a))[0];
+  if (!openaiModelName) throw new Error('OpenAI lists no gpt-5 or later model for this key');
+  return openaiModelName;
+}
 const TIMEOUT_MS = 180_000;
 /**
  * gpt-5 thinks before it answers, and that thinking is charged against max_completion_tokens. Ask for
@@ -12,7 +29,7 @@ const TIMEOUT_MS = 180_000;
  * gets its own allowance on top of what the caller asked for.
  */
 const REASONING_ALLOWANCE = 6000;
-const reasons = (model) => /^(gpt-5|o[1-9])/.test(model);
+const reasons = (model) => /^(gpt-([5-9]|\d\d)|o[1-9])/.test(model);
 
 async function withTimeout(promise, ms) {
   const controller = new AbortController();
@@ -50,6 +67,7 @@ async function anthropic({ system, prompt, maxTokens }) {
 async function openai({ system, prompt, maxTokens }) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new Error('no OPENAI_API_KEY');
+  const OPENAI_MODEL = await openaiModel(key);
   const res = await withTimeout(
     (signal) =>
       fetch('https://api.openai.com/v1/chat/completions', {
