@@ -192,7 +192,9 @@ jobs:
           echo 'Still not answering after twelve minutes. The post is on main, so check the deploy run.'
           exit 1
 
+      # A mail login that stops working must not mark a published post as a failure.
       - name: Email the link
+        continue-on-error: true
         if: ${{ success() && env.SMTP_USER != '' }}
         uses: dawidd6/action-send-mail@v3
         with:

@@ -30,8 +30,8 @@ If your billed use swings around 300 units a month, we usually size for 3 kW fir
 
 {F.planningLine} {F.topconLine} {F.estimateLine}
 
-- 3 kW: about 306 units a month across the year
-- 5 kW: about 510 units a month across the year
+- 3 kW: about {Math.round(3 * perKwMonth)} units a month across the year
+- 5 kW: about {Math.round(5 * perKwMonth)} units a month across the year
 
 In December and January fog, plan on about 75% of that. Heat, dust and shade also cut output. The units you use as they are made are worth most. Whatever goes out to the grid is settled under PSPCL’s rules, and we give export no value in our saving math.
 
@@ -72,7 +72,7 @@ Choose 5 kW if at least one of these is true:
 - Your daytime use is high for most of the year. For example, multiple fans, a 1.5 ton AC in the day, or work-from-home loads that align with sun hours.
 - Your two-month billed units are often well over 600, not just by a little.
 
-With 5 kW you add about 510 planned units a month across the year. In homes near 300 units a month, much of that can spill to export in mild seasons. Our math does not book value for exported units, so we try to match size to self-use first.
+With 5 kW you add about {Math.round(5 * perKwMonth)} planned units a month across the year. In homes near 300 units a month, much of that can spill to export in mild seasons. Our math does not book value for exported units, so we try to match size to self-use first.
 
 If you plan to add an EV or another AC soon, size for that only if you will use it in the day. If the new load is mainly at night, a bigger on-grid array still exports in the day. For night use with backup, see our [hybrid systems](/hybrid-solar-systems/) and run the [hybrid calculator](/hybrid-solar-calculator/) to see how a battery shifts some solar to evening. Hybrid always costs more at the same size because of the inverter and battery.
 

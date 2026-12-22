@@ -159,6 +159,8 @@ jobs:
           if [ -s taps-all.csv ]; then echo "attach=taps-this-week.csv,taps-all.csv" >> "$GITHUB_OUTPUT"; fi
 
       - name: Email it
+        id: mail
+        continue-on-error: true
         if: ${{ env.SMTP_USER != '' }}
         uses: dawidd6/action-send-mail@v3
         with:
@@ -178,8 +180,8 @@ jobs:
 
       # Posts seo-report.md, which never contains the taps section: issues on a public repository
       # are public, and that section holds visitors' IP addresses.
-      - name: File it as an issue instead, if no email is set up
-        if: ${{ env.SMTP_USER == '' }}
+      - name: File it as an issue instead, if no email is set up or it failed
+        if: ${{ env.SMTP_USER == '' || steps.mail.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
