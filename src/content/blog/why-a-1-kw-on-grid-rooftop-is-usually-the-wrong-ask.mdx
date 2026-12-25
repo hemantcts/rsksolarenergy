@@ -1,0 +1,137 @@
+---
+title: 'Why a 1 kW on-grid rooftop is usually the wrong ask'
+description: 'Use bill, load, subsidy and roof checks before asking for the smallest solar size.'
+published: '2026-12-25'
+category: 'Sizing and systems'
+tags: ['1kw', 'on-grid', 'subsidy', 'sizing']
+imageAlt: 'Illustration of a homeowner comparing a small rooftop array with a net meter on a house terrace.'
+faq:
+  - q: 'Can I install a 1 kW on-grid solar system at home?'
+    a: 'RSK Solar Energy starts on-grid rooftop installations from 3 kW. For 1 kW, we look at hybrid or off-grid options, depending on what the home needs.'
+  - q: 'Does a 1 kW off-grid system get the PM Surya Ghar subsidy?'
+    a: 'No. Off-grid systems do not qualify for the PM Surya Ghar rooftop subsidy. On-grid and hybrid systems qualify when the required conditions are met.'
+  - q: 'How much roof does 1 kW of solar need?'
+    a: 'Plan about 100 sq ft of shade-free roof per kW. The usable roof matters more than the total terrace size, because shade from walls, tanks and nearby buildings cuts output.'
+related:
+  - href: /1kw-solar-system-price-punjab/
+    label: '1 kW solar system price in Punjab'
+  - href: /on-grid-vs-off-grid-vs-hybrid/
+    label: 'On-grid vs off-grid vs hybrid'
+  - href: /pm-surya-ghar-subsidy-punjab/
+    label: 'PM Surya Ghar subsidy in Punjab'
+cta:
+  heading: 'Unsure if 1 kW makes sense?'
+  label: 'Ask RSK Solar Energy on WhatsApp'
+  message: 'Hi RSK Solar Energy, I want to check whether a 1 kW, 3 kW or another solar size suits my home. Please guide me.'
+---
+
+import BarChart from '../../components/charts/BarChart.astro';
+import { SOLAR_CONFIG } from '../../config/solar-config';
+import { effectiveYieldPerKw } from '../../lib/calculator/sizing';
+
+export const perKwMonth = effectiveYieldPerKw(SOLAR_CONFIG) / 12;
+export const sizes = [1, 2, 3, 5, 10];
+export const rows = sizes.map((kw) => ({ label: `${kw} kW`, value: kw * perKwMonth, display: `${Math.round(kw * perKwMonth)} units`, emphasis: kw === 1 }));
+export const ticks = [0, 500, 1000, 1500].map((v) => ({ value: v, label: String(v) }));
+
+If you are asking for a 1 kW on-grid rooftop to keep the spend low, first check whether on-grid is even the right system type. RSK Solar Energy starts on-grid installations from 3 kW, while 1 kW is normally a hybrid or off-grid discussion.
+
+<Callout kind="problem">
+
+A homeowner in Mohali or Kharar often calls after seeing a small solar quote online. The bill is low, the terrace is small, or the family wants to “try solar first” with 1 kW. The worry is simple: why spend on 3 kW if 1 kW looks cheaper?
+
+</Callout>
+
+## Start with the bill, not the panel size
+
+Punjab homes get 300 free units a month, which is 600 units on a two-month bill. At or below that, the home’s bill is already zero, so solar has nothing to save on that part of the bill.
+
+That is why the first question is not “what is the smallest system?” It is “what does the bill show after the free units?”
+
+If your two-month bill stays at or below 600 units most of the year, a rooftop solar system may not have a clear bill reason. If the home crosses that line in summer because of AC use, then the next step is to size from the bill and roof, not from the smallest advertised kit.
+
+You can also use our [solar calculator](/solar-calculator/) for a first check, then we can verify it from the bill and terrace.
+
+## What 1 kW means in units
+
+Our planning figure in Punjab is about 135 units a month from each kW of panels, averaged over the year. These generation figures are estimates and depend on roof direction, shade, dust and weather.
+
+In the sunniest months, TOPCon panels can reach up to about 180 units per kW. In December and January fog, plan on about 75% of the average.
+
+<div class="not-prose my-8">
+<BarChart title="Units a month from each system size" rows={rows} max={1500} ticks={ticks} valueHeading="Units a month" caption="Our planning figure across the year, from the shared solar generation config." />
+</div>
+
+A 1 kW system is small. It may suit a small backup or off-grid use case, but it is usually too small to match the way a Punjab home expects rooftop net metering to work. A home with AC, geyser use, motor load, kitchen appliances and daytime running load often needs a sizing check before any system type is chosen.
+
+## Why on-grid starts from 3 kW with us
+
+For on-grid rooftop work, RSK Solar Energy installs from 3 kW upward. That is our working minimum because an on-grid system is tied to the home supply, net metering process, inverter selection, earthing, structure and inspection readiness. A very small on-grid job still needs proper work, and the fixed work does not disappear because the system is small.
+
+A 3 kW on-grid system has an estimated installed price range of ₹1,78,000 to ₹1,95,800 before subsidy. The PM Surya Ghar subsidy is ₹30,000 per kW for the first 2 kW and ₹18,000 for the third, capped at ₹78,000. The subsidy is paid into the applicant’s own bank account 30 to 45 days after DISCOM inspection. It does not come off the invoice, and it does not go to RSK Solar Energy or a lender.
+
+The scheme steps are covered in our [PM Surya Ghar subsidy guide](/pm-surya-ghar-subsidy-punjab/). For panel eligibility, the short rule is that panels must be DCR and on the ALMM list. We have a separate guide on [DCR and non-DCR panels](/dcr-vs-non-dcr-solar-panels/).
+
+## Compare the three ways people use 1 kW
+
+| Option | Smallest size we install | Subsidy position | Best reason to consider it |
+|---|---:|---|---|
+| On-grid rooftop | 3 kW | On-grid can qualify when conditions are met | Bill reduction through rooftop solar and net metering |
+| Hybrid system | 1 kW | Hybrid can qualify when conditions are met | Solar with battery backup |
+| Off-grid system | 1 kW | Off-grid does not qualify | A separate backup or no-grid use case |
+
+Hybrid costs more than on-grid at the same size because it needs a battery and a hybrid inverter. Off-grid kits are priced on a different basis, so we do not compare them size for size with on-grid systems.
+
+If you mainly want lower grid use and you have a regular electricity connection, read [on-grid vs off-grid vs hybrid](/on-grid-vs-off-grid-vs-hybrid/) before deciding. If your real problem is backup during cuts, see [hybrid solar systems](/hybrid-solar-systems/) or use the [hybrid solar calculator](/hybrid-solar-calculator/).
+
+## Check sanctioned load before asking for size
+
+A rooftop system can be at most 100% of the sanctioned load. If your sanctioned load is 3 kW, the solar system cannot be bigger than that under this rule. If you want a bigger system, the sanctioned load issue has to be dealt with first.
+
+This is one reason a 1 kW request can hide the real problem. Some homes ask for 1 kW because they know their sanctioned load is low. Others ask because the roof looks small. Others ask because the bill is near the free-units line. These are three different problems.
+
+Use this order:
+
+<Callout kind="fix">
+
+- Check your last bills and see whether you are above 300 units a month, or 600 units on a two-month bill.
+- Check your sanctioned load, because the rooftop size can be at most 100% of it.
+- Measure shade-free roof, using about 100 sq ft per kW as the planning figure.
+- Decide system type: on-grid for bill reduction, hybrid for battery backup, off-grid for separate no-grid use.
+- If subsidy matters, check that the system type and panels match the PM Surya Ghar conditions.
+
+</Callout>
+
+## Roof size can settle the matter quickly
+
+Plan about 100 sq ft of shade-free roof per kW. A 3 kW system needs about 300 sq ft of usable shade-free roof. A 5 kW system needs about 500 sq ft.
+
+The word “usable” matters. A terrace may look large, but water tanks, mumty shade, nearby walls and the next building can reduce the good area. Shade in the wrong place can cut output. Dust and weather also affect output, so we prefer to see the roof before treating any size as final.
+
+<BlogPhoto name="rooftop-solar-array-home-punjab" />
+
+If your roof cannot fit 3 kW, a small hybrid or off-grid option may still be possible. If the roof can fit 3 kW and your bill is high enough, then a proper on-grid sizing discussion makes more sense than trying to force a 1 kW on-grid system.
+
+## The subsidy view most people miss
+
+<Callout kind="insight">
+
+The smallest system is not always the lowest-risk decision. A 1 kW off-grid system avoids the larger spend, but it also sits outside the rooftop subsidy and does not work like a net-metered on-grid system. If the home’s real aim is bill reduction, the first useful decision is system type, then size.
+
+</Callout>
+
+This changes the way you read a quote. A 1 kW kit and a 3 kW on-grid rooftop are not two versions of the same purchase. They solve different problems.
+
+A 1 kW off-grid kit is a backup-style solution. A 1 kW hybrid system is a small battery-backed system. A 3 kW on-grid rooftop is the starting point for the kind of net-metered home solar most Punjab customers mean when they say they want rooftop solar.
+
+## What we ask before quoting
+
+When someone asks RSK Solar Energy for the smallest system, we ask for the electricity bill, sanctioned load and roof photos. If the house is still being planned, the [new-house solar calculator](/new-house-solar-calculator/) is a better first step because there may be no bill yet.
+
+We also ask whether backup is required. Many customers say “solar” when they actually want the lights and fans to run during cuts. That pushes the discussion toward hybrid or off-grid, and battery sizing has to be handled separately. Lithium is planned at 80% usable each cycle, while tubular is planned at 50%.
+
+For products, you can see our [solar systems](/products/solar-systems/), [solar panels](/products/solar-panels/) and [inverters](/products/inverters/). Product warranties are the manufacturer’s warranties, on the manufacturer’s terms. RSK Solar Energy does not give a separate warranty of its own.
+
+RSK Solar Energy is a UTL Solar distributor at Phase 8B, Mohali, with our own team in Mohali, Kharar, Zirakpur, Derabassi, Chandigarh, Panchkula, New Chandigarh, Landran, Banur, Lalru, Naya Gaon, Kurali, Morinda, Ropar, Fatehgarh Sahib, Chamkaur Sahib and Khamanon. For the rest of Punjab, we work through UTL dealers.
+
+Send your bill, sanctioned load and terrace photos through the [contact page](/contact/). We will tell you whether 1 kW is a real option for your need, or whether you should be looking at 3 kW on-grid, hybrid backup, or no solar yet.
